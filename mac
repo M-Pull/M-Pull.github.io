@@ -1,4 +1,0 @@
-#!/bin/bash
-# Stub: fetches and runs the real bootstrap from its gist mirror.
-# Usage: /bin/bash -c "$(curl -fsSL https://m-pull.github.io/mac)" [- <repo-url>]
-exec /bin/bash -c "$(curl -fsSL https://gist.githubusercontent.com/M-Pull/34cbb510ff1dbb1332a95fa2ea47051d/raw/bootstrap.sh)" - "$@"
