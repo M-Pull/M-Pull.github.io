@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mac bootstrap</title>
+<style>
+  :root { color-scheme: light dark; --bg: #faf8f5; --fg: #26233a; --muted: #6e6a86; --box: #f0ebe4; --accent: #286983; --on-accent: #fff; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #191724; --fg: #e0def4; --muted: #908caa; --box: #26233a; --accent: #9ccfd8; --on-accent: #191724; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 16px;
+         background: var(--bg); color: var(--fg); font: 17px/1.5 -apple-system, system-ui, sans-serif; }
+  main { width: 100%; max-width: 760px; }
+  h1 { font-size: 28px; margin: 0 0 4px; }
+  p { margin: 0 0 20px; color: var(--muted); }
+  pre { margin: 0 0 16px; padding: 16px; border-radius: 10px; background: var(--box);
+        font: 14px/1.5 ui-monospace, Menlo, monospace; white-space: pre-wrap; word-break: break-all; }
+  button { font: inherit; font-weight: 600; padding: 10px 22px; border: 0; border-radius: 10px;
+           background: var(--accent); color: var(--on-accent); cursor: pointer; }
+  button:focus-visible { outline: 3px solid var(--fg); outline-offset: 2px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Mac bootstrap</h1>
+  <p>En una Mac nueva, copia este comando y pégalo en Terminal.</p>
+  <pre id="cmd">/bin/bash -c "$(curl -fsSL https://gist.githubusercontent.com/M-Pull/20641101d71774d40abdb424dc697831/raw/install.sh)"</pre>
+  <button id="copy" type="button">Copiar</button>
+</main>
+<script>
+  const button = document.getElementById("copy");
+  const text = document.getElementById("cmd").textContent;
+  button.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch {
+      const range = document.createRange();
+      range.selectNodeContents(document.getElementById("cmd"));
+      const selection = getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      document.execCommand("copy");
+    }
+    button.textContent = "Copiado";
+    setTimeout(() => { button.textContent = "Copiar"; }, 2000);
+  });
+</script>
+</body>
+</html>
