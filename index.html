@@ -15,6 +15,7 @@
   main { width: 100%; max-width: 760px; }
   h1 { font-size: 28px; margin: 0 0 4px; }
   p { margin: 0 0 20px; color: var(--muted); }
+  .note { margin: 24px 0 0; font-size: 15px; }
   pre { margin: 0 0 16px; padding: 16px; border-radius: 10px; background: var(--box);
         font: 14px/1.5 ui-monospace, Menlo, monospace; white-space: pre-wrap; word-break: break-all; }
   button { font: inherit; font-weight: 600; padding: 10px 22px; border: 0; border-radius: 10px;
@@ -28,6 +29,7 @@
   <p>En una Mac nueva, copia este comando y pégalo en Terminal.</p>
   <pre id="cmd">/bin/bash -c "$(curl -fsSL https://gist.githubusercontent.com/M-Pull/20641101d71774d40abdb424dc697831/raw/install.sh)"</pre>
   <button id="copy" type="button">Copiar</button>
+  <p class="note">La primera vez se detiene y pide dar a Terminal Acceso total al disco (Ajustes del Sistema &gt; Privacidad y seguridad). Actívalo, deja que Terminal se reabra y pega el comando otra vez. La instalación se lo quita al terminar.</p>
 </main>
 <script>
   const button = document.getElementById("copy");
